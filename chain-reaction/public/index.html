@@ -2,71 +2,72 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070a18">
+<meta name="theme-color" content="#161b24">
 <title>Chain Reaction</title>
 <style>
-@property --turn{syntax:'<color>';inherits:true;initial-value:#7aa2ff}
-:root{--ink:#eaf0ff;--mut:#8f9bc4;--card:#10162e}
+@property --turn{syntax:'<color>';inherits:true;initial-value:#8aa4c8}
+:root{--ink:#dce2ec;--mut:#8f9aab;--card:#1e242f}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#070a18;color:var(--ink);font:16px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;transition:--turn .6s;
+body{margin:0;min-height:100vh;background:#161b24;color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;transition:--turn .8s;
  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,var(--turn),transparent 60%);opacity:.2;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,var(--turn),transparent 65%);opacity:.07;pointer-events:none}
 main{position:relative;max-width:640px;margin:0 auto;padding:14px}
-h1{font-size:clamp(2.4rem,11vw,3.8rem);margin:.1em 0 0;letter-spacing:-.04em;line-height:1}
+h1{font-size:clamp(2.2rem,10vw,3.4rem);margin:.1em 0 0;letter-spacing:-.03em;line-height:1.05;font-weight:700}
 .mut{color:var(--mut)}.card{background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #2c3a74;background:#0b1024;color:inherit;font:inherit;margin:6px 0}
-button{padding:10px 15px;border-radius:10px;border:1px solid #2c3a74;background:transparent;color:inherit;font:inherit;cursor:pointer;margin:3px 3px 3px 0;transition:transform .15s,background .2s}
-button:hover{background:#ffffff14}button:active{transform:scale(.94)}
-button.pri{background:var(--turn);border-color:transparent;color:#070a18;font-weight:700}
-button.sel{border-color:var(--turn);box-shadow:0 0 0 2px var(--turn) inset}button:disabled{opacity:.4}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #343c4b;background:#141922;color:inherit;font:inherit;margin:6px 0}
+button{padding:10px 15px;border-radius:10px;border:1px solid #343c4b;background:transparent;color:inherit;font:inherit;cursor:pointer;margin:3px 3px 3px 0;transition:transform .15s,background .2s}
+button:hover{background:#ffffff0d}button:active{transform:scale(.96)}
+button.pri{background:var(--turn);border-color:transparent;color:#161b24;font-weight:700}
+button.sel{border-color:var(--turn);box-shadow:0 0 0 1px var(--turn) inset}button:disabled{opacity:.4}
 button:focus-visible,input:focus-visible{outline:2px solid var(--turn);outline-offset:2px}
-.logo{width:96px;height:96px;display:block}
-.logo g{transform-origin:48px 48px;animation:spin 5s linear infinite}
+.logo{width:84px;height:84px;display:block}
+.logo g{transform-origin:48px 48px;animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-#top{display:flex;justify-content:space-between;align-items:center}#top b{font-size:1.5rem;letter-spacing:.12em}
+#top{display:flex;justify-content:space-between;align-items:center}#top b{font-size:1.4rem;letter-spacing:.14em;font-weight:600}
 #chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.chip{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--card);border:2px solid transparent;font-size:.9rem;transition:border-color .3s,opacity .3s}
-.chip b{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,var(--c) 50%,#0006);box-shadow:0 0 10px var(--c);display:block}
+.chip{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--card);border:1.5px solid transparent;font-size:.9rem;transition:border-color .4s,opacity .4s}
+.chip b{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 60%,#000));display:block}
 .chip em{font-style:normal;font-weight:700;min-width:1.2em;text-align:right}
-.chip.cur{border-color:var(--c);animation:ring 1.4s ease-in-out infinite}
+.chip.cur{border-color:var(--c)}
 .chip.off{opacity:.45}.chip.out{opacity:.4;text-decoration:line-through}
-@keyframes ring{50%{box-shadow:0 0 14px var(--c)}}
-#msg{font-size:1.25rem;font-weight:700;min-height:2.4rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#tb{height:6px;border-radius:9px;background:#ffffff14;overflow:hidden;margin:6px 0 12px}
-#tf{height:100%;width:0;background:var(--turn)}#tf.warn{background:#ff5470}
-#bd{position:relative;display:grid;gap:4px;padding:6px;border-radius:18px;background:#0b1024;border:2px solid var(--turn);
- box-shadow:0 0 34px -4px var(--turn),inset 0 0 30px #0008;transition:border-color .6s,box-shadow .6s}
-.cell{position:relative;aspect-ratio:1;border-radius:10px;background:#ffffff09;border:1px solid #ffffff12;overflow:visible;transition:background .2s,border-color .3s}
-.cell[data-ok="1"]{cursor:pointer;border-color:#ffffff22}
-.cell[data-ok="1"]:hover{background:#ffffff1c;border-color:var(--turn)}
-.orbs{position:absolute;inset:0;animation:spin 5s linear infinite;pointer-events:none}
-.cell.hot .orbs{animation-duration:.9s}
-.cell.hot{background:radial-gradient(circle,color-mix(in srgb,var(--c) 28%,transparent),#ffffff09 70%);animation:jit .25s linear infinite}
-@keyframes jit{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
-.orbs i{position:absolute;width:36%;height:36%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffc,var(--c) 45%,#0007);box-shadow:0 0 12px var(--c)}
-.n1 i{left:32%;top:32%;animation:br 2.4s ease-in-out infinite}
-@keyframes br{50%{transform:scale(1.12)}}
+#msg{font-size:1.15rem;font-weight:600;min-height:2.4rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#tb{height:4px;border-radius:9px;background:#ffffff10;overflow:hidden;margin:6px 0 12px}
+#tf{height:100%;width:0;background:var(--turn)}#tf.warn{background:#d9807c}
+#bd{position:relative;display:grid;gap:5px;padding:7px;border-radius:18px;background:#10141b;border:1px solid color-mix(in srgb,var(--turn) 55%,transparent);
+ box-shadow:0 14px 32px -16px #000a;transition:border-color .8s}
+.cell{position:relative;aspect-ratio:1;border-radius:11px;background:#1b212b;border:1px solid #ffffff0a;transition:background .3s,border-color .3s}
+.cell[data-ok="1"]{cursor:pointer}
+.cell[data-ok="1"]:hover{background:#232b38;border-color:color-mix(in srgb,var(--turn) 60%,transparent)}
+.orbs{position:absolute;inset:0;animation:spin 10s linear infinite;pointer-events:none}
+.cell.hot .orbs{animation-duration:3s}
+.cell.hot{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{background:color-mix(in srgb,var(--c) 20%,#1b212b)}}
+.orbs i{position:absolute;width:36%;height:36%;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 2px 5px #0006}
+.n1 i{left:32%;top:32%;animation:br 4s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.07)}}
 .n2 i:nth-child(1){left:12%;top:32%}.n2 i:nth-child(2){left:52%;top:32%}
 .n3 i:nth-child(1){left:32%;top:10%}.n3 i:nth-child(2){left:12%;top:50%}.n3 i:nth-child(3){left:52%;top:50%}
-.cell.drop i{animation:drop .4s cubic-bezier(.3,1.8,.5,1)}
+.cell.drop i{animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes drop{from{transform:scale(0)}}
-.fly{position:absolute;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle at 35% 30%,#fffc,var(--c) 45%,#0007);box-shadow:0 0 16px var(--c)}
-.ring{position:absolute;border-radius:50%;border:3px solid var(--c);pointer-events:none;z-index:4}
+.fly{position:absolute;border-radius:50%;pointer-events:none;z-index:5;
+ background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 2px 6px #0006}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--c);pointer-events:none;z-index:4;opacity:.7}
 #react{display:flex;justify-content:center;gap:6px;margin-top:12px}
-#react button{font-size:1.4rem;padding:6px 12px;border-radius:99px}
+#react button{font-size:1.3rem;padding:6px 12px;border-radius:99px}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.fl{position:absolute;bottom:-10px;font-size:2.4rem;text-align:center;animation:fl 2.2s ease-out forwards}
+.fl{position:absolute;bottom:-10px;font-size:2.2rem;text-align:center;animation:fl 2.6s ease-out forwards}
 .fl small{display:block;font-size:.7rem;color:var(--c)}
-@keyframes fl{to{transform:translateY(-70vh) rotate(12deg);opacity:0}}
-.cf{position:absolute;top:-12px;width:10px;height:10px;border-radius:50%;animation:cf 3s linear forwards}
-@keyframes cf{to{transform:translateY(105vh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){.orbs,.chip.cur,.cell.hot{animation:none!important}}
+@keyframes fl{to{transform:translateY(-65vh) rotate(8deg);opacity:0}}
+.cf{position:absolute;top:-12px;width:9px;height:9px;border-radius:50%;opacity:.85;animation:cf 3.6s linear forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.orbs,.cell.hot,.logo g,.n1 i{animation:none!important}}
 </style></head>
 <body><main>
 <section id="home">
   <svg class="logo" viewBox="0 0 96 96"><g>
-    <circle cx="48" cy="16" r="11" fill="#ff6b8b"/><circle cx="76" cy="62" r="11" fill="#5ee6c4"/><circle cx="20" cy="62" r="11" fill="#7aa2ff"/></g>
-    <circle cx="48" cy="48" r="7" fill="#fff"/></svg>
+    <circle cx="48" cy="16" r="11" fill="#d9909f"/><circle cx="76" cy="62" r="11" fill="#7fc8b4"/><circle cx="20" cy="62" r="11" fill="#8ea8d6"/></g>
+    <circle cx="48" cy="48" r="7" fill="#e6eaf2"/></svg>
   <h1>Chain Reaction</h1>
   <p class="mut">Drop orbs, overload cells, and let the blast convert the board. Last colour standing wins.</p>
   <input id="name" placeholder="Your name" maxlength="12" autocomplete="nickname">
@@ -88,7 +89,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--turn);outline-o
 <script>
 const $=s=>document.querySelector(s),S=io(),STEP=450,SIZES=['6×6','8×6','10×7','12×9'];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const col=i=>`hsl(${((i*7)%15)*24+10} 90% 62%)`;
+const PAL=['#e2726a','#5fb8d9','#e6b350','#9a82e0','#86c46c','#e579b0','#3fae9b','#b08a62','#6f8de0','#d6d46e','#c47ad6','#e8905a','#a9b4c2','#b5506f','#9fe0cf'],col=i=>PAL[i%15];
 const pid=localStorage.crpid||(localStorage.crpid=Math.random().toString(36).slice(2)+Date.now().toString(36));
 let st,built='',cells=[],grid=[],seen=0,animUntil=0,endAt=0,wasMine=false,wasOver=false;
 $('#name').value=localStorage.crname||'';
@@ -115,7 +116,7 @@ function draw(){
   $('#home').hidden=true;$('#game').hidden=false;
   const pl=st.players,me=pl.findIndex(p=>p.id===pid),lobby=st.phase==='lobby',over=st.phase==='over',host=st.host===pid;
   endAt=Date.now()+st.left;$('#code').textContent=st.code;
-  document.body.style.setProperty('--turn',(lobby||over)?'#7aa2ff':col(st.turn));
+  document.body.style.setProperty('--turn',(lobby||over)?'#8aa4c8':col(st.turn));
   $('#chips').innerHTML=pl.map((p,i)=>`<div class="chip ${st.phase==='play'&&i===st.turn&&!p.out?'cur':''} ${p.on?'':'off'} ${p.out?'out':''}" style="--c:${col(i)}"><b></b><span>${p.bot?'🤖 ':''}${esc(p.name)}${i===me?' (you)':''}</span><em>${p.orbs}</em></div>`).join('');
   $('#lobby').hidden=!lobby;$('#stage').hidden=lobby;
   if(lobby){
@@ -155,7 +156,7 @@ function play(L){
   const by=L.by;grid[L.cell]={o:by,n:grid[L.cell].n+1};rc(L.cell);
   L.waves.forEach((ex,w)=>{
     setTimeout(()=>{ex.forEach(c=>{grid[c].n-=crit(c);if(!grid[c].n)grid[c].o=-1;rc(c);boom(c,by)});
-      $('#bd').animate([{transform:'translate(0)'},{transform:'translate(2px,-2px)'},{transform:'translate(-2px,2px)'},{transform:'translate(0)'}],{duration:220})},w*STEP);
+      $('#bd').animate([{transform:'translate(0)'},{transform:'translate(1px,-1px)'},{transform:'translate(-1px,1px)'},{transform:'translate(0)'}],{duration:260})},w*STEP);
     setTimeout(()=>ex.forEach(c=>nb(c).forEach(d=>{grid[d]={o:by,n:grid[d].n+1};rc(d)})),w*STEP+340);
   });
   animUntil=Date.now()+L.waves.length*STEP+400;
